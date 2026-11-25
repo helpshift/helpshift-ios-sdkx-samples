@@ -633,7 +633,7 @@
 			repositoryURL = "https://github.com/helpshift/HelpshiftX";
 			requirement = {
 				kind = upToNextMajorVersion;
-				minimumVersion = 10.5.0;
+				minimumVersion = 10.6.0;
 			};
 		};
 		F624FE4B2CF723C3001E0EA4 /* XCRemoteSwiftPackageReference "Swift-JWT" */ = {
