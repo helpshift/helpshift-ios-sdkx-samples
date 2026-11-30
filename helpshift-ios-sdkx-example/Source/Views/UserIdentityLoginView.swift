@@ -42,6 +42,24 @@ struct UserIdentityLoginView: View {
 
     @State private var loginEvents: [String] = []
 
+    private let appAttributeKeys = [
+        "device_model", "os_version", "app_version", "user_vip_segment",
+        "sdk_version", "language", "app_rating", "user_paying_segment",
+        "country", "user_support_status", "user_persona", "accepted_t_and_c",
+        "user_level", "app_status", "city", "lifetime_value", "last_90d_spend",
+        "count_transactions_90d", "count_transactions_lifetime",
+        "count_refunds_90d", "iap_views_since_last_purchase",
+        "last_purchase_date", "last_login_date"
+    ]
+
+    private let masterAttributeKeys = [
+        "first_name", "last_name", "full_name", "display_name",
+        "last_country", "last_city", "age", "lifetime_value",
+        "user_persona", "user_vip_segment", "user_support_status",
+        "last_active_date", "accepted_t_and_c", "preferred_language",
+        "full_privacy_enabled", "new_tags", "tags_to_remove", "reset_tags"
+    ]
+
     var body: some View {
         ScrollView {
             VStack(alignment: .leading) {
@@ -237,7 +255,22 @@ struct UserIdentityLoginView: View {
     }
 
     private func attributeInputView(manager: Binding<AttributesManager>, type: AttributeType) -> some View {
-        VStack {
+        let keys = type == .app ? appAttributeKeys : masterAttributeKeys
+        return VStack {
+            Menu {
+                ForEach(keys, id: \.self) { key in
+                    Button(key) {
+                        manager.attributeKey.wrappedValue = key
+                    }
+                }
+            } label: {
+                HStack {
+                    Text("Select attribute key…")
+                    Spacer()
+                    Image(systemName: "chevron.up.chevron.down")
+                        .foregroundColor(.secondary)
+                }
+            }
             HStack {
                 TextField("Key", text: manager.attributeKey)
                 TextField("Value", text: manager.attributeValue)

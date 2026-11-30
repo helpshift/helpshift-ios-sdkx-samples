@@ -26,6 +26,7 @@ class NotificationHandler: NSObject, UNUserNotificationCenterDelegate {
         let userInfo = notification.request.content.userInfo
         if let origin = userInfo["origin"] as? String, origin == "helpshift" {
             print("userNotificationCenter:willPresentNotification: for helpshift origin.")
+            NotificationLogStore.shared.addNotification(from: userInfo, source: "Foreground")
             return await Helpshift.handleForegroundNotification(userInfo)
         }
         return [.banner, .sound, .list]
@@ -39,6 +40,7 @@ class NotificationHandler: NSObject, UNUserNotificationCenterDelegate {
         let userInfo = response.notification.request.content.userInfo
         if let origin = userInfo["origin"] as? String, origin == "helpshift" {
             print("userNotificationCenter:didReceiveResponse: for helpshift origin.")
+            NotificationLogStore.shared.addNotification(from: userInfo, source: "Background-Click")
             await Helpshift.handleBackgroundNotificationClick(userInfo)
         } else {
             print("userNotificationCenter:didReceiveResponse: for the client notification")

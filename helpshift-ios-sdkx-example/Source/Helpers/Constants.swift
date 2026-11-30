@@ -21,5 +21,7 @@ enum Constants {
         static let hsSecretKey = "hs_secret_key"
         static let hsCurrentUserInfo = "hs_current_user_info"
         static let hsPushPayloadKey = "hs_push_payload"
+        static let hsIsLoggedIn = "hs_is_logged_in"
+        static let hsLoginType = "hs_login_type"
     }
 }

@@ -14,13 +14,36 @@ struct DemoApp: App {
 
     var body: some Scene {
         WindowGroup {
-            NavigationView {
-                ContentView()
-            }
-            .navigationViewStyle(.stack)
+            RootView()
+        }
+    }
+}
+
+struct RootView: View {
+    @State private var isLoggedIn = AppData.isLoggedIn
+
+    var body: some View {
+        innerBody
+            .id(isLoggedIn)
             .onOpenURL { url in
                 DeepLinkHandler.handle(url)
             }
+    }
+
+    @ViewBuilder private var innerBody: some View {
+        if isLoggedIn {
+            MainTabView(onLogout: {
+                AppData.saveIsLoggedIn(false)
+                AppData.saveCurrentUserInfo([:])
+                AppData.saveLoginType(.anonymous)
+                isLoggedIn = false
+            })
+        } else {
+            NavigationView {
+                LoginTypeSelectionView(onLoginSuccess: { isLoggedIn = true })
+
+            }
+            .navigationViewStyle(.stack)
         }
     }
 }
