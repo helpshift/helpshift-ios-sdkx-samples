@@ -33,8 +33,8 @@ struct ConfigScreen: View {
     ]
 
     private static let defaultLoadingConfig: [String: Any] = [
-        kHsLoadingThemePortraitImageSource: "bgice",
-        kHsLoadingThemeLandscapeImageSource:"hs_bg_portrait",
+        kHsLoadingThemePortraitImageSource: "hs_bg_portrait",
+        kHsLoadingThemeLandscapeImageSource:"hs_bg_landscape",
         kHsLoadingThemeImageBlurRadius: 8,
         kHsLoadingThemeBackgroundGradientColors: ["#1B1F3B", "#4A3F8C"],
         kHsLoadingThemeIconColor: "#123123",
