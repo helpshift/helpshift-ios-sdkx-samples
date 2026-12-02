@@ -16,6 +16,7 @@ protocol AppDataProtocol {
     static var identitiesJson: String { get }
     static var identityJwtToken: String { get }
     static var identityLoggedInData: String { get }
+    static var pushPayloadInfo: [NotificationLog] { get }
     static func saveDomain(_ domain: String)
     static func savePlatformId(_ id: String)
     static func saveWebchatUrl(_ url: String)
@@ -27,6 +28,8 @@ protocol AppDataProtocol {
     static func saveIdentityLoginData(_ data: String)
     static func saveIdentitesJson(_ json: String)
     static func saveSecretKey(_ secretKey: String)
+    static func savePushPayloadInfo(_ logs: [NotificationLog])
+    static func clearPushPayloadInfo()
 }
 
 extension AppDataProtocol {
@@ -66,6 +69,33 @@ extension AppDataProtocol {
     static func saveCurrentUserInfo(_ loginData: [String: String]) {
         UserDefaults.standard.set(loginData, forKey: Constants.Storage.hsCurrentUserInfo)
     }
+
+    static var isLoggedIn: Bool {
+        UserDefaults.standard.bool(forKey: Constants.Storage.hsIsLoggedIn)
+    }
+
+    static func saveIsLoggedIn(_ loggedIn: Bool) {
+        UserDefaults.standard.set(loggedIn, forKey: Constants.Storage.hsIsLoggedIn)
+    }
+
+    static var loginType: LoginType? {
+        guard let raw = UserDefaults.standard.string(forKey: Constants.Storage.hsLoginType) else {
+            return nil
+        }
+        return LoginType(rawValue: raw)
+    }
+
+    static func saveLoginType(_ type: LoginType?) {
+        if let type {
+            UserDefaults.standard.set(type.rawValue, forKey: Constants.Storage.hsLoginType)
+        } else {
+            UserDefaults.standard.removeObject(forKey: Constants.Storage.hsLoginType)
+        }
+    }
+
+    static var isIdentityLoginUser: Bool {
+        loginType == .userIdentity
+    }
 }
 
 struct DemoAppData: AppDataProtocol {
@@ -79,6 +109,7 @@ struct DemoAppData: AppDataProtocol {
     static var identitiesJson = ""
     static var identityJwtToken = ""
     static var identityLoggedInData = ""
+    static var pushPayloadInfo: [NotificationLog] = []
     static func saveDomain(_ domain: String) {}
     static func savePlatformId(_ id: String) {}
     static func saveWebchatUrl(_ url: String) {}
@@ -90,4 +121,6 @@ struct DemoAppData: AppDataProtocol {
     static func saveIdentityLoginData(_ data: String) {}
     static func saveIdentitesJson(_ json: String) {}
     static func saveSecretKey(_ secretKey: String) {}
+    static func savePushPayloadInfo(_ logs: [NotificationLog]) {}
+    static func clearPushPayloadInfo() {}
 }

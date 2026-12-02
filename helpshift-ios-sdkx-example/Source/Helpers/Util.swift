@@ -51,9 +51,20 @@ class Util {
         return dateFormatter.string(from: date)
     }
 
+    static func formatTime(_ date: Date?) -> String {
+        guard let date = date else { return "--" }
+        return timeFormatter.string(from: date)
+    }
+
     static private let dateFormatter: DateFormatter = {
         let formatter = DateFormatter()
         formatter.dateFormat = "dd/MM/yyyy HH:mm:ss.SSS"
+        return formatter
+    }()
+
+    static private let timeFormatter: DateFormatter = {
+        let formatter = DateFormatter()
+        formatter.dateFormat = "HH:mm:ss"
         return formatter
     }()
 }
